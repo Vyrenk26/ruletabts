@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rifa BTS — Ruleta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bts-theme">
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+  <div class="app">
+    <header>
+      <div class="header-row">
+        <div>
+          <p class="eyebrow">ARMY Raffle · K-Pop</p>
+          <h1><span class="title-heart">💜</span> Rifa BTS</h1>
+          <p class="subtitle">I purple you — gira la ruleta y descubre al ganador</p>
+        </div>
+        <a class="btn-link" href="admin.html">⚙️ Administrador</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="wheel-section">
+        <div class="wheel-container">
+          <div class="pointer" aria-hidden="true"></div>
+          <canvas id="wheel" width="600" height="600"></canvas>
+        </div>
+
+        <button class="btn-spin" id="btnSpin" type="button">
+          <span class="btn-text">💜 GIRAR RULETA</span>
+        </button>
+      </section>
+
+      <aside class="panel">
+        <div class="panel-card">
+          <p class="panel-info">
+            <span id="folioCount">0</span> folios participando
+          </p>
+        </div>
+
+        <article class="prize-card">
+          <span class="prize-badge">Premio</span>
+          <div class="prize-visual" aria-hidden="true">
+            <div class="prize-album">
+              <span class="prize-album-label">PROOF</span>
+              <span class="prize-album-artist">BTS</span>
+            </div>
+          </div>
+          <h2 class="prize-title">Álbum BTS <em>Proof</em></h2>
+          <p class="prize-desc">Firmado por la banda</p>
+          <p class="prize-note">El ganador de la rifa se lleva este álbum exclusivo autografiado por los miembros de BTS.</p>
+        </article>
+
+        <div class="result" id="result">
+          <span class="result-label">Ganador</span>
+          <div class="result-winner">
+            <span class="result-folio" id="resultFolio">—</span>
+            <span class="result-name" id="winnerName" hidden></span>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

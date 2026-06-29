@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrador — Rifa BTS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bts-theme">
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+
+  <div class="admin-gate" id="adminGate">
+    <form class="admin-gate-card panel-card" id="adminLoginForm">
+      <p class="eyebrow">ARMY Admin</p>
+      <h1 class="admin-gate-title"><span class="title-heart">💜</span> Acceso restringido</h1>
+      <p class="hint admin-gate-subtitle">Ingresa la contraseña para entrar al panel de administrador.</p>
+      <label class="admin-gate-label" for="adminPassword">Contraseña</label>
+      <input
+        class="admin-gate-input"
+        type="password"
+        id="adminPassword"
+        autocomplete="current-password"
+        required
+      >
+      <p class="admin-gate-error" id="adminLoginError" hidden>Contraseña incorrecta. Intenta de nuevo.</p>
+      <button class="btn-admin-enter" type="submit">Entrar</button>
+      <a class="btn-link admin-gate-back" href="index.html">← Volver a la ruleta</a>
+    </form>
+  </div>
+
+  <div class="app admin-app" id="adminApp" hidden>
+    <header class="admin-header">
+      <div>
+        <p class="eyebrow">ARMY Admin</p>
+        <h1><span class="title-heart">💜</span> Panel de Administrador</h1>
+        <p class="subtitle">Carga participantes desde Excel o CSV</p>
+      </div>
+      <a class="btn-link" href="index.html">← Volver a la ruleta</a>
+    </header>
+
+    <main class="admin-main">
+      <section class="panel-card upload-card">
+        <h2>Cargar archivo</h2>
+        <p class="hint">
+          Columnas requeridas: <strong>Folio</strong>, <strong>Nombre</strong>, <strong>Apellido</strong>, <strong>Contacto</strong>
+          (teléfono, correo u otro medio).
+        </p>
+
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden>
+          <div class="drop-content">
+            <span class="drop-icon">📄</span>
+            <p>Arrastra tu archivo aquí o <button type="button" class="link-btn" id="btnBrowse">selecciónalo</button></p>
+            <p class="hint">Formatos: .xlsx, .xls, .csv</p>
+          </div>
+        </div>
+
+        <div class="upload-actions">
+          <label class="checkbox-label">
+            <input type="checkbox" id="chkReplace">
+            Reemplazar todos los participantes existentes
+          </label>
+          <button class="btn-secondary" id="btnTemplate" type="button">Descargar plantilla</button>
+        </div>
+
+        <div class="status-msg" id="statusMsg" hidden></div>
+      </section>
+
+      <section class="panel-card folios-admin-card">
+        <div class="list-header">
+          <h2>Folios activos en la ruleta</h2>
+          <button class="btn-reset" id="btnResetFolios" type="button" title="Restaurar preset del modo">↺</button>
+        </div>
+        <p class="panel-info">
+          <span id="activeFolioCount">0</span> folios activos
+        </p>
+
+        <div class="mode-toggle">
+          <button class="mode-btn active" id="btnPresetReal" type="button">Rifa (000–099)</button>
+          <button class="mode-btn" id="btnPresetSandbox" type="button">Sandbox (100–200)</button>
+        </div>
+
+        <div class="add-form">
+          <input
+            type="text"
+            id="inputFolio"
+            placeholder="Agregar folio: 042"
+            maxlength="3"
+            inputmode="numeric"
+          >
+          <button class="btn-add" id="btnAddFolio" type="button">+</button>
+        </div>
+
+        <div class="folios-grid" id="foliosGrid"></div>
+
+        <div class="reset-counter-block">
+          <button class="btn-reset-counter" id="btnResetCounter" type="button">
+            Resetear contador
+          </button>
+          <p class="reset-counter-desc hint">
+            Reinicia la ruleta y devuelve todos los folios que ya salieron en sorteos anteriores.
+            Esos números volverán a participar como si no hubieran sido girados. Restaura la lista
+            completa del preset activo (Rifa o Sandbox).
+          </p>
+        </div>
+      </section>
+
+      <section class="panel-card table-card">
+        <div class="participants-toolbar">
+          <input type="search" id="searchInput" placeholder="Buscar por folio, nombre o contacto…">
+          <div class="participants-summary">
+            <h2>Participantes cargados</h2>
+            <p class="participants-meta">
+              <span id="statTotal">0</span> participantes
+              <span class="participants-meta-sep">·</span>
+              Rango <span id="statFolios">—</span>
+            </p>
+          </div>
+          <button class="btn-danger-outline" id="btnClear" type="button">Vaciar todo</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="participantsTable">
+            <thead>
+              <tr>
+                <th>Folio</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Contacto</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr class="empty-row">
+                <td colspan="5">No hay participantes. Sube un archivo para comenzar.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="confirm-dialog" id="resetCounterDialog" aria-labelledby="resetDialogTitle">
+    <div class="confirm-dialog-inner">
+      <p class="confirm-dialog-eyebrow">⚠️ Acción irreversible</p>
+      <h2 class="confirm-dialog-title" id="resetDialogTitle">¿Resetear el contador de la ruleta?</h2>
+      <p class="confirm-dialog-text">
+        Todos los folios eliminados por sorteos volverán a estar disponibles y podrán salir otra vez.
+        Asegúrate de que realmente quieres reiniciar el juego.
+      </p>
+      <p class="confirm-dialog-countdown" id="resetCountdown" aria-live="polite">
+        Podrás confirmar en <strong>5</strong> segundos…
+      </p>
+      <div class="confirm-dialog-actions">
+        <button class="btn-dialog-cancel" id="btnResetCancel" type="button">Cancelar</button>
+        <button class="btn-dialog-confirm" id="btnResetConfirm" type="button" disabled>
+          Sí, resetear
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="storage.js"></script>
+  <script src="admin-auth.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
